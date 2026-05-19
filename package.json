@@ -1,0 +1,66 @@
+{
+  "name": "bun-nest-nuxt-mono-repo-template",
+  "module": "index.ts",
+  "packageManager": "bun",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "Your Name",
+    "email": "your@email.domain",
+    "url": "https://yourwebsite.domain"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/reponame"
+  },
+  "bugs": {
+    "email": "your@email.domain",
+    "url": "https://github.com/username/reponame/issues"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun --filter '*' dev",
+    "build": "bun --filter '*' build",
+    "start": "bun --filter '*' start",
+    "lint": "bun --filter '*' lint",
+    "format": "bun --filter '*' format",
+    "typecheck": "bun --filter '*' typecheck",
+    "dev:web": "bun --filter '@repo/web' dev",
+    "dev:api": "bun --filter '@repo/api' dev",
+    "build:web": "bun --filter '@repo/web' build",
+    "build:api": "bun --filter '@repo/api' build",
+    "start:web": "bun --filter '@repo/web' start",
+    "start:api": "bun --filter '@repo/api' start",
+    "lint:web": "bun --filter '@repo/web' lint",
+    "lint:api": "bun --filter '@repo/api' lint",
+    "format:web": "bun --filter '@repo/web' format",
+    "format:api": "bun --filter '@repo/api' format",
+    "typecheck:web": "bun --filter '@repo/web' typecheck",
+    "typecheck:api": "bun --filter '@repo/api' typecheck",
+    "prepare": "husky",
+    "clean": "bun --filter '*' clean"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "@types/node": "^25.9.0",
+    "lint-staged": "^17.0.5",
+    "husky": "^9.1.7"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "bun-workspaces": "^1.11.0",
+    "zod": "^4.4.3",
+    "es-toolkit": "^1.46.1"
+  },
+  "lint-staged": {
+    "*.{ts,js,vue}": [
+      "eslint --fix"
+    ]
+  }
+}
